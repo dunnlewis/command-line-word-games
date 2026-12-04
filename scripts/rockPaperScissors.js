@@ -24,7 +24,7 @@ function selectMove() {
   return rockPaperArray[Math.floor(Math.random() * rockPaperArray.length)];
 }
 
-// FR008 — Reject an invalid or missing move
+// FR008 — A
 if (!args[0]) {
   console.log("Usage: node scripts/rockPaperScissors.js rock|paper|scissors");
    return;

@@ -20,3 +20,33 @@
 // FR012 — Pass non-letter characters through unchanged.
 // Punctuation and numbers in the input should appear in the output exactly as
 // given, not translated or dropped.
+
+
+// Get two numbers from the command line
+const args = process.argv.slice(2);
+console.log("___________________________________________________________________________");
+// Check if no no phrase
+if (!args[0]) {
+  console.log("your phrase is missing");
+  return;
+}
+
+// Create array from word
+const words = args[0].trim().toLowerCase();
+const wordArray=words.split("")
+
+// Todo get first Char charAt[0]
+const firstChar= wordArray[0];
+const firstCharRemoved=wordArray.shift();
+
+const addAy="ay"
+wordArray.push(firstChar, addAy)
+//jion array in new word
+const newWord= wordArray.join("");
+
+console.log(wordArray);
+console.log(newWord);
+
+
+
+console.log("___________________________________________________________________________");
