@@ -24,18 +24,39 @@ function selectMove() {
   return rockPaperArray[Math.floor(Math.random() * rockPaperArray.length)];
 }
 
-const playerSelect = args[0];
+// FR008 — Reject an invalid or missing move
+if (!args[0]) {
+  console.log("Usage: node scripts/rockPaperScissors.js rock|paper|scissors");
+   return;
+}
+
+
+const playerSelect = args[0].trim().toLowerCase();
 const computerSelect = selectMove();
 console.log("===========================================================================");
 console.log(`Computer: ${computerSelect} || Player: ${playerSelect}`);
 console.log("===========================================================================");
 console.log("___________________________________________________________________________");
-if (playerSelect === computerSelect ){console.log("DRAW");}
-else if(playerSelect === "rock" && computerSelect=== "paper"){ console.log("Computer WON!");}
-else if(playerSelect === "paper" && computerSelect=== "rock"){ console.log("Player WON!");}
-else if(playerSelect === "scissors" && computerSelect=== "rock"){ console.log("Computer WON!");}
-else if(playerSelect === "scissors" && computerSelect=== "paper"){ console.log("Player WON!");}
-else if(playerSelect === "paper" && computerSelect=== "scissors"){ console.log("Computer WON!");}
-else if(playerSelect === "rock" && computerSelect === "scissors"){ console.log("Player WON!");}
+
+
+if (playerSelect !== "rock" && playerSelect !== "paper" && playerSelect !== "scissors") {
+  console.log("Invalid choice. Type rock, paper or scissors.");
+} else {
+ 
+console.log("___________________________________________________________________________");
+
+
+if (playerSelect === computerSelect) {
+  console.log("DRAW");
+} else if (
+  (playerSelect === "rock" && computerSelect === "scissors") ||
+  (playerSelect === "paper" && computerSelect === "rock") ||
+  (playerSelect === "scissors" && computerSelect === "paper")
+) {
+  console.log("Player WON!");
+} else {
+  console.log("Computer WON!");
+}
+}
 console.log("===========================================================================");
 
