@@ -41,20 +41,46 @@ const wordsVowel = args[0].trim().toLowerCase().split(" "); */
 const vowels = "aeiou";
 
 function translate(word) {
-  if (vowels.indexOf(word[0]) !== -1) {
-    // starts with a vowel
-    return word + "way";
-  } else if (vowels.indexOf(word[1]) !== -1) {
-    // consonant, then vowel
-    return word.slice(1) + word[0] + "ay";
+  const lower = word.toLowerCase();
+  let result;
+
+  if (vowels.indexOf(lower[0]) !== -1) {
+    result = lower + "way";
+  } else if (vowels.indexOf(lower[1]) !== -1) {
+    result = lower.slice(1) + lower[0] + "ay";
   } else {
-    // two consonants
-    return word.slice(2) + word.slice(0, 2) + "ay";
+    result = lower.slice(2) + lower.slice(0, 2) + "ay";
   }
+
+  // if the original started with a capital, capitalise the result
+  if (word[0] !== lower[0]) {
+    result = result[0].toUpperCase() + result.slice(1);
+  }
+  return result;
 }
 
-const phrase = args[0].trim().toLowerCase();
-console.log(phrase.split(" ").map(translate).join(" "));
+
+function translatePhrase(phrase) {
+  let output = "";
+  let word = "";
+
+  for (const char of phrase) {
+    // only letters change between lower and upper case
+    if (char.toLowerCase() !== char.toUpperCase()) {
+      word += char;                       // still inside a word
+    } else {
+      if (word) output += translate(word); // word just ended
+      output += char;                      // keep punctuation, space or number
+      word = "";
+    }
+  }
+  if (word) output += translate(word);     // the last word
+  return output;
+}
+
+const phrase = args.join(" ").trim();
+console.log(translatePhrase(phrase));
+
 
 
 console.log(
