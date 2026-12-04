@@ -21,32 +21,42 @@
 // Punctuation and numbers in the input should appear in the output exactly as
 // given, not translated or dropped.
 
-
 // Get two numbers from the command line
 const args = process.argv.slice(2);
-console.log("___________________________________________________________________________");
+console.log(
+  "___________________________________________________________________________",
+);
 // Check if no no phrase
 if (!args[0]) {
   console.log("your phrase is missing");
   return;
 }
 
-// Create array from word
+/* // Create array from word
 const words = args[0].trim().toLowerCase();
-const wordArray=words.split("")
+//two consonants
+const words2Consonants = args[0].trim().toLowerCase().split(" ");
+const wordsVowel = args[0].trim().toLowerCase().split(" "); */
 
-// Todo get first Char charAt[0]
-const firstChar= wordArray[0];
-const firstCharRemoved=wordArray.shift();
+const vowels = "aeiou";
 
-const addAy="ay"
-wordArray.push(firstChar, addAy)
-//jion array in new word
-const newWord= wordArray.join("");
+function translate(word) {
+  if (vowels.indexOf(word[0]) !== -1) {
+    // starts with a vowel
+    return word + "way";
+  } else if (vowels.indexOf(word[1]) !== -1) {
+    // consonant, then vowel
+    return word.slice(1) + word[0] + "ay";
+  } else {
+    // two consonants
+    return word.slice(2) + word.slice(0, 2) + "ay";
+  }
+}
 
-console.log(wordArray);
-console.log(newWord);
+const phrase = args[0].trim().toLowerCase();
+console.log(phrase.split(" ").map(translate).join(" "));
 
 
-
-console.log("___________________________________________________________________________");
+console.log(
+  "___________________________________________________________________________",
+);
