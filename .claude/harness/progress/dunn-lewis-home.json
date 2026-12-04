@@ -1,0 +1,15 @@
+{
+  "student": "dunn-lewis-home",
+  "unlocks": [
+    {
+      "task": "FR005",
+      "at": "2026-12-04T10:49:21.661Z",
+      "route": "written",
+      "branch": "FR005-rock-paper-scissors",
+      "commits": [
+        "09d134d3a5b99ecc3d25f409f4dcfc97dbd4ce3e",
+        "351345a58859c7d48c91577d79a8210a7f4d5ef6"
+      ]
+    }
+  ]
+}
