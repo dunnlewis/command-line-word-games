@@ -51,7 +51,7 @@ function shiftLetter(char, shift) {
     return char;       
   }
 
-    const newPosition = ((position + shift) % 26 + 26) % 26;
+const newPosition = ((position + shift) % 26 + 26) % 26;
   //return englishAlphabet[newPosition];
 //const newPosition = position+shift;
  /* console.log(newPosition); 
@@ -76,6 +76,7 @@ console.log(
   "___________________________________________________________________________")
 
 let output = "";
+// FR011 — Pass non-letter characters through unchanged.
 for (const char of phrase) {
   output += shiftLetter(char, shift);
 }
