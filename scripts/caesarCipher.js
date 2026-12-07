@@ -41,7 +41,7 @@ if (!phrase || !shiftVal) {
 
 const shift = Number(shiftVal);   
 
-console.log(englishAlphabet.indexOf("h"));
+console.log(englishAlphabet.indexOf(phrase[0]));
 const masterArray=[]
 
 function shiftLetter(char, shift) {
@@ -52,7 +52,7 @@ function shiftLetter(char, shift) {
   }
 
 const newPosition = ((position + shift) % 26 + 26) % 26;
-  //return englishAlphabet[newPosition];
+//return englishAlphabet[newPosition];
 //const newPosition = position+shift;
  /* console.log(newPosition); 
  console.log("old:",position,"<----",char,"new:",newPosition,"--->",englishAlphabet[newPosition]);
