@@ -34,7 +34,6 @@ if (!args[0]) {
 
 /* // Create array from word
 const words = args[0].trim().toLowerCase();
-//two consonants
 const words2Consonants = args[0].trim().toLowerCase().split(" ");
 const wordsVowel = args[0].trim().toLowerCase().split(" "); */
 
